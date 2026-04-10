@@ -81,11 +81,16 @@ public class Product implements EntityInterface {
     @Override
     public String toString() {
         return "Product{" +
+                "UUID='" + uuid.toString() +'\'' +
                 "Sku='" + sku + '\'' +
                 ", name='" + name + '\'' +
                 ", price=" + price +
                 ", datePrice=" + datePrice +
                 ", historicalPrice=" + historicalPrice +
                 '}';
+    }
+    @Override
+    public UUID getUUID() {
+        return null;
     }
 }
