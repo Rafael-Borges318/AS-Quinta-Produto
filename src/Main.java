@@ -2,6 +2,7 @@ import adapter.DatabaseStorage;
 import domain.EntityInterface;
 import domain.Product;
 import service.ProductService;
+import utils.GenerationValue;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -11,12 +12,13 @@ public class Main {
     public static void main(String[] args) {
         ProductService productService = new ProductService();
 
-        productService.create(
-                new Product(productService.generateUUID(),
+        Product produto = new Product(
+                GenerationValue.uuid(),
                         "SKU",
                         "asas",
-                        new BigDecimal(2)));
+                        2f);
 
+        productService.create(produto);
         productService.listAll();
     }
 
